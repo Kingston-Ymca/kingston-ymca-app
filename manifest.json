@@ -1,0 +1,9 @@
+{
+  "name": "Kingston YMCA App",
+  "short_name": "YMCA App",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d32f2f",
+  "description": "Member, Parent, Coach & Staff portal for Kingston YMCA (21 Hope Road)."
+}

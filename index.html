@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingston YMCA App</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d32f2f">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-y" aria-hidden="true">Y</span>
+      <span>Kingston YMCA App</span>
+    </div>
+    <span id="role-pill" class="role-pill">Signed Out</span>
+  </header>
+
+  <main class="app-container">
+    <section id="login-view" class="card">
+      <h1 style="margin-top:0;font-size:1.45rem;">Sign In to Kingston YMCA</h1>
+      <p class="muted" style="margin-bottom:1rem;">Choose your role to preview the Member/Parent or Coach/Staff experience.</p>
+      <form id="login-form">
+        <label for="login-name">Full Name</label>
+        <input id="login-name" class="input-field" type="text" required placeholder="e.g. Shavanie Johnson">
+
+        <label for="login-role">I am signing in as...</label>
+        <select id="login-role" class="input-field">
+          <option value="member">Member / Parent / Student</option>
+          <option value="coach">Coach / Lifeguard / Staff</option>
+        </select>
+
+        <label for="login-tier">Membership Tier (for Member view)</label>
+        <select id="login-tier" class="input-field">
+          <option value="Youth Annual (J$4,500/yr)">Youth Annual — J$4,500/yr</option>
+          <option value="Adult Annual (J$7,000/yr)" selected>Adult Annual — J$7,000/yr</option>
+          <option value="Family Annual (J$15,000/yr · up to 6)">Family Annual — J$15,000/yr</option>
+        </select>
+
+        <button class="btn btn-primary" type="submit">Continue to Dashboard</button>
+      </form>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div id="member-panel">
+        <div class="access-card">
+          <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#fca5a5;">Digital Pool Access Card</span>
+          <h2 id="card-member-name" style="margin:0.35rem 0 0.2rem;">Member Name</h2>
+          <p id="card-member-tier" style="margin:0;color:#cbd5e1;font-size:0.9rem;">Adult Annual</p>
+        </div>
+        <h3 style="margin-bottom:0.65rem;">Browse &amp; Sign Up for Classes</h3>
+        <div id="member-classes"></div>
+      </div>
+
+      <div id="coach-panel" class="hidden">
+        <h2 style="margin-top:0;">Today's Class Roster</h2>
+        <div id="coach-roster"></div>
+
+        <h3 style="margin-top:1.5rem;">Pool &amp; Shift Log</h3>
+        <form id="note-form" class="card">
+          <label for="note-input">Add quick pool / swim-level note</label>
+          <input id="note-input" class="input-field" type="text" placeholder="e.g. Lane 3 backstroke flags adjusted">
+          <button class="btn btn-primary" type="submit">Save Note</button>
+        </form>
+        <div id="coach-notes"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottom-nav" class="bottom-nav hidden">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Dashboard</button>
+    <button class="nav-btn" data-tab="logout" onclick="switchTab('logout')">Switch Role</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
